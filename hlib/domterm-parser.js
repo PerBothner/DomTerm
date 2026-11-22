@@ -1319,8 +1319,17 @@ class DTParser {
                && param !== 83)
                 term._breakDeferredLines();
             switch (param) {
-            case 0: // Restore cursor (SCORC)
-                term.restoreCursor();
+            case 0:
+                switch (this._flagChars) {
+                case ';?': // Kitty keyboard query
+                case ';=': // Kitty keyboard set
+                case ';>': // Kitty keyboard push
+                case ';<': // Kitty keyboard pop
+                    break;
+                case '': // Restore cursor (SCORC)
+                    term.restoreCursor();
+                    break;
+                }
                 break;
             case 11:
                 term._pushStdMode(null);
